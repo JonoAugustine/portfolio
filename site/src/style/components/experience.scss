@@ -1,0 +1,242 @@
+@use "sass:color";
+@use "../variables/color" as *;
+@use "../variables/breakpoints" as *;
+@use "../variables/basic" as *;
+
+// Experience timeline and skills (CV content on the home page)
+
+$muted: rgba(167, 173, 166, 1);
+$surface: color.adjust(color(base), $lightness: 5%);
+
+section.cv-section {
+  width: 95%;
+  max-width: 820px;
+  margin: $margin * 4 auto 0;
+  padding: 0 $padding;
+}
+
+h2.cv-title {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: $margin * 1.5;
+  margin: 0 0 $margin * 2;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color(primary);
+
+  &::before,
+  &::after {
+    content: "";
+    height: 1px;
+    background-color: rgba(color(text-), 0.15);
+  }
+}
+
+ol.timeline {
+  list-style: none;
+  margin: 0 0 0 6px;
+  padding: 0;
+  border-left: 2px solid rgba(color(text-), 0.12);
+
+  > li > details {
+    position: relative;
+    padding: 0 0 $padding * 2 $padding * 2.2;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid color(primary);
+      background-color: color(base);
+      transition: background-color 0.2s ease;
+    }
+
+    &[open]::before {
+      background-color: color(primary);
+    }
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    border-radius: 4px;
+
+    @include tablet() {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: $margin * 2;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid color(primary);
+      outline-offset: 4px;
+    }
+
+    &:hover .company {
+      color: color(accent);
+    }
+  }
+
+  .company {
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: color 0.2s ease;
+  }
+
+  .aside,
+  .where {
+    font-weight: 400;
+    color: $muted;
+  }
+
+  .dates {
+    font-size: 0.85rem;
+    color: $muted;
+    font-variant-numeric: tabular-nums;
+
+    @include tablet() {
+      grid-row: 1;
+      grid-column: 2;
+      text-align: right;
+      white-space: nowrap;
+    }
+  }
+
+  .role {
+    color: color.adjust(color(primary), $lightness: 12%);
+    font-size: 0.95rem;
+  }
+
+  .gist {
+    font-size: 0.9rem;
+    color: $muted;
+
+    @include tablet() {
+      grid-column: 1 / -1;
+    }
+  }
+
+  ul {
+    margin: $margin 0 0;
+    padding-left: 1.2rem;
+    list-style-type: disc;
+    line-height: 1.55;
+    font-size: 0.92rem;
+
+    li + li {
+      margin-top: 4px;
+    }
+
+    li::marker {
+      color: color(primary);
+    }
+
+    a {
+      color: color(accent);
+    }
+  }
+
+  p.stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: $margin 0 0;
+
+    span {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background-color: $surface;
+      color: $muted;
+    }
+  }
+
+  // "Show earlier roles" wrapper: no dot of its own, nested list sits flush
+  > li.earlier > details {
+    padding-left: 0;
+
+    &::before {
+      display: none;
+    }
+
+    > summary.more {
+      display: inline-block;
+      margin-left: $padding * 2.2;
+      padding: 4px 0;
+      font-size: 0.9rem;
+      color: color.adjust(color(primary), $lightness: 12%);
+      border-bottom: 1px solid color(primary);
+    }
+
+    &[open] > summary.more {
+      display: none;
+    }
+
+    > ol.timeline {
+      margin-left: 0;
+      border-left: 0;
+    }
+  }
+}
+
+dl.skills {
+  display: grid;
+  gap: $margin;
+  margin: 0;
+
+  > div {
+    display: grid;
+    gap: 2px;
+
+    @include tablet() {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: $margin * 2;
+    }
+  }
+
+  dt {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    font-weight: 600;
+    color: color.adjust(color(primary), $lightness: 12%);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+}
+
+p.education {
+  margin: $margin * 2.5 0 0;
+  font-size: 0.9rem;
+  color: $muted;
+  line-height: 1.55;
+
+  strong {
+    color: color(text-);
+    margin-right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ol.timeline summary .company,
+  ol.timeline > li > details::before {
+    transition: none;
+  }
+}
