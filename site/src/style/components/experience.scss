@@ -150,6 +150,12 @@ ol.timeline {
     }
   }
 
+  p.earlier-titles {
+    margin: $margin 0 0;
+    font-size: 0.85rem;
+    color: $muted;
+  }
+
   p.stack {
     display: flex;
     flex-wrap: wrap;

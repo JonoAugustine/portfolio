@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+// Renders the CV sections of src/index.html from src/data/cv.json (exported
+// from career-ops-data/cv.md) and src/data/cv-site.json (site-only extras).
+//
+// It replaces the HTML between <!-- cv:NAME --> and <!-- /cv:NAME --> markers,
+// so the page stays static and readable without JavaScript. Runs before every
+// dev and build; `--check` exits 1 if index.html is out of date instead.
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const src = resolve(dirname(fileURLToPath(import.meta.url)), "../src");
+const cv = JSON.parse(readFileSync(resolve(src, "data/cv.json"), "utf8"));
+const site = JSON.parse(readFileSync(resolve(src, "data/cv-site.json"), "utf8"));
+const htmlPath = resolve(src, "index.html");
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+// "2025-07" -> "Jul 2025"; "2022" -> "2022"; null -> "present"
+const fmt = (d) => {
+  if (d == null) return "present";
+  const [y, m] = d.split("-");
+  return m ? `${MON[Number(m) - 1]} ${y}` : y;
+};
+// "October 2019 - April 2020" -> "Oct 2019 – Apr 2020"
+const fmtText = (s) =>
+  s.replace(/\b([A-Z][a-z]+)\s+(\d{4})\b/g, (all, mo, y) => {
+    const i = MONTHS.indexOf(mo.toLowerCase());
+    return i < 0 ? all : `${MON[i]} ${y}`;
+  }).replace(/\s+-\s+/g, " – ");
+
+const linkify = (text) => {
+  let out = esc(text);
+  for (const [label, href] of Object.entries(site.links ?? {})) {
+    out = out.split(esc(label)).join(`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`);
+  }
+  return out;
+};
+
+const pad = (n) => " ".repeat(n);
+const block = (lines, n) => lines.map((l) => (l ? pad(n) + l : l)).join("\n");
+
+function role(job, indent) {
+  const extra = site.roles?.[job.company] ?? {};
+  const open = (site.open ?? []).includes(job.company) ? " open" : "";
+  const note = job.note ? ` <span class="aside">(${esc(job.note)})</span>` : "";
+  const lines = [
+    `<li>`,
+    `  <details${open}>`,
+    `    <summary>`,
+    `      <span class="company">${esc(job.company)}${note}</span>`,
+    `      <span class="dates">${fmt(job.firstStart)} – ${fmt(job.end)}</span>`,
+    `      <span class="role">${esc(job.title)} <span class="where">· ${esc(job.location)}</span></span>`,
+  ];
+  if (extra.gist) lines.push(`      <span class="gist">${esc(extra.gist)}</span>`);
+  lines.push(`    </summary>`);
+  if (job.earlierTitles?.length) {
+    const titles = job.earlierTitles.map((e) => `${esc(e.title)} (${fmt(e.start)} – ${fmt(e.end)})`).join("; ");
+    lines.push(`    <p class="earlier-titles">Earlier: ${titles}</p>`);
+  }
+  lines.push(`    <ul>`);
+  for (const b of job.bullets) lines.push(`      <li>${linkify(b)}</li>`);
+  lines.push(`    </ul>`);
+  if (extra.stack?.length) {
+    lines.push(`    <p class="stack">${extra.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</p>`);
+  }
+  lines.push(`  </details>`, `</li>`);
+  return block(lines, indent);
+}
+
+function experience() {
+  const order = site.order ?? [];
+  const rank = (j) => { const i = order.indexOf(j.company); return i < 0 ? order.length : i; };
+  // Pinned companies first, the rest in cv.md order (stable sort)
+  const jobs = cv.experience.map((j, i) => ({ j, i })).sort((a, b) => rank(a.j) - rank(b.j) || a.i - b.i).map((x) => x.j);
+  for (const j of jobs) if (!site.roles?.[j.company]) console.warn(`render-cv: no cv-site.json entry for "${j.company}"`);
+  const visible = jobs.slice(0, site.visibleRoles ?? jobs.length);
+  const rest = jobs.slice(visible.length);
+  const out = [`<ol class="timeline">`, ...visible.map((j) => role(j, 2))];
+  if (rest.length) {
+    out.push(
+      `  <li class="earlier">`,
+      `    <details>`,
+      `      <summary class="more">Show ${rest.length} earlier role${rest.length === 1 ? "" : "s"}</summary>`,
+      `      <ol class="timeline">`,
+      ...rest.map((j) => role(j, 8)),
+      `      </ol>`,
+      `    </details>`,
+      `  </li>`,
+    );
+  }
+  out.push(`</ol>`);
+  return out.join("\n");
+}
+
+function skills() {
+  const out = [`<dl class="skills">`];
+  for (const s of cv.skills) out.push(`  <div><dt>${esc(s.group)}</dt><dd>${esc(s.items)}</dd></div>`);
+  out.push(`</dl>`);
+  const edu = cv.education.map((e) => esc([e.school, e.detail].filter(Boolean).join(", ")) + ` (${esc(fmtText(e.dates))})`).join(" · ");
+  out.push(`<p class="education"><strong>Education</strong> ${edu}</p>`);
+  return out.join("\n");
+}
+
+function contact() {
+  const { phone, email } = cv.contact;
+  return [
+    `<a href="tel:${esc(phone.replace(/[^+\d]/g, ""))}">${esc(phone)}</a>`,
+    `<a href="mailto:${esc(email)}">${esc(email)}</a>`,
+  ].join("\n");
+}
+
+const renderers = { contact, experience, skills };
+
+let html = readFileSync(htmlPath, "utf8");
+const before = html;
+for (const [name, fn] of Object.entries(renderers)) {
+  const re = new RegExp(`([ \\t]*)<!-- cv:${name} -->[\\s\\S]*?<!-- /cv:${name} -->`);
+  const m = html.match(re);
+  if (!m) throw new Error(`index.html is missing the <!-- cv:${name} --> markers`);
+  const ind = m[1];
+  const body = fn().split("\n").map((l) => (l ? ind + l : l)).join("\n");
+  html = html.replace(re, () => `${ind}<!-- cv:${name} -->\n${body}\n${ind}<!-- /cv:${name} -->`);
+}
+
+if (process.argv.includes("--check")) {
+  if (html !== before) { console.error("render-cv: index.html is out of date; run `node scripts/render-cv.mjs`"); process.exit(1); }
+  console.log("render-cv: index.html is up to date");
+} else if (html !== before) {
+  writeFileSync(htmlPath, html);
+  console.log("render-cv: updated index.html");
+} else {
+  console.log("render-cv: index.html already up to date");
+}
