@@ -1,0 +1,41 @@
+{
+  "_comment": "Site-only presentation for the CV sections. Role content comes from cv.json (exported from career-ops-data/cv.md); keys here match its company names.",
+  "order": ["AquariDex", "Pinkilo LLC"],
+  "visibleRoles": 4,
+  "open": ["AquariDex"],
+  "links": { "aquaridex.com": "https://aquaridex.com" },
+  "roles": {
+    "AquariDex": {
+      "gist": "Kotlin/Ktor API on Neo4j, a Next.js front end and an LLM species pipeline, in use at a retail aquarium store.",
+      "stack": ["Kotlin", "Ktor", "Neo4j", "Koog", "Next.js", "AWS", "Docker"]
+    },
+    "Pinkilo LLC": {
+      "gist": "Software studio for small businesses; I run client delivery from audit to launch.",
+      "stack": ["Next.js", "Sanity", "Vercel", "Claude Code", "Jira", "Microsoft 365"]
+    },
+    "Capital Exotic Fish": {
+      "gist": "Co-manage a team of 4; built the store's forecasting and ordering tools from two years of sales data."
+    },
+    "Editframe": {
+      "gist": "Maintained the Kotlin library and CLI for a programmatic video editing product.",
+      "stack": ["Kotlin Multiplatform", "TypeScript"]
+    },
+    "UCF Coding Bootcamp": {
+      "gist": "Supported full stack web development cohorts."
+    },
+    "Next Phase Solutions and Services": {
+      "gist": "Recommended and began a move to graph databases for medical records."
+    },
+    "Birdwell Solutions": {
+      "gist": "Managed 3 developers and owned the server for the What's NXT app.",
+      "stack": ["TypeScript", "Express", "MongoDB", "React Native", "Firebase"]
+    },
+    "Strife": {
+      "gist": "Idiomatic Kotlin implementation of the Discord API.",
+      "stack": ["Kotlin", "Ktor", "GitLab CI/CD"]
+    },
+    "Digital Media Center, Johns Hopkins University": {
+      "gist": "Taught media tools one on one and ran a 300+ person event."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#
+# Runs the no-Claude-credit check on the commit message. The `No Claude Credit`
+# workflow runs the same script over the PR body and every commit in the PR, so
+# this hook only catches it earlier.
+
+# Comment lines (git's template, the diff in `commit -v`) are not part of the message.
+repo_root=$(git rev-parse --show-toplevel)
+grep -v '^#' "$1" | "$repo_root/scripts/check-no-claude-credit.sh"

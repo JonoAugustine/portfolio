@@ -1,4 +1,5 @@
 import "./konami";
+import "./section-nav";
 import projects from "./projects";
 import { ProjectCard } from "./components";
 

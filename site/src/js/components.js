@@ -1,7 +1,7 @@
 import { random } from "./util";
 
 document.getElementById("header_scroll").addEventListener("click", () =>
-  document.querySelector("nav").scrollIntoView());
+  document.getElementById("page_content").scrollIntoView());
 
 /**
  * Creates a new element of the given tag.

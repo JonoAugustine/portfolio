@@ -19,11 +19,12 @@
 
 // Components
 @use "./components/header.scss";
-@use "./components/navbar.scss";
+@use "./components/section-nav.scss";
 @use "./components/badges.scss";
 @use "./components/modal.scss";
 @use "./components/contact-form.scss";
 @use "./components/card.scss";
+@use "./components/experience.scss";
 @use "./components/linebreak-input.scss";
 
 @import "./normalize.css";

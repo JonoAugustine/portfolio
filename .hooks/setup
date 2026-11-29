@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+#
+# Installs this directory as the repo's hook path.
+#
+# This points git at `.hooks/` directly rather than copying the scripts into
+# `.git/hooks`, so an edit to a tracked hook takes effect without re-running
+# this script. `core.hooksPath` overrides `.git/hooks` entirely; any stale
+# copies there are removed anyway, since an ignored file that looks like a hook
+# is worse than no file.
+#
+# Git skips a hook that is not executable, and reports success. The
+# `commit-msg` hook is tracked mode 755 for that reason; if it ever reverts to
+# 644, the check stops running and nothing says so.
+
+set -euo pipefail
+
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+REPO_ROOT=$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)
+HOOKS_REL=$(realpath --relative-to="$REPO_ROOT" "$SCRIPT_DIR")
+
+git -C "$REPO_ROOT" config core.hooksPath "$HOOKS_REL"
+echo "core.hooksPath -> $HOOKS_REL"
+
+for hook in commit-msg; do
+  if [ ! -x "$SCRIPT_DIR/$hook" ]; then
+    echo "warning: $HOOKS_REL/$hook is not executable; git will skip it silently" >&2
+  fi
+  stale="$REPO_ROOT/.git/hooks/$hook"
+  if [ -f "$stale" ]; then
+    rm "$stale"
+    echo "removed stale copy .git/hooks/$hook"
+  fi
+done
+
+echo 'Hooks installed.'

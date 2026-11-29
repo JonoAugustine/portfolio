@@ -4,8 +4,9 @@
   "description": "",
   "scripts": {
     "start": "pnpm run dev",
-    "dev": "parcel serve ./src/index.html --dist-dir .dev",
-    "build": "parcel build ./src/index.html --dist-dir ../public --public-url ."
+    "render-cv": "node scripts/render-cv.mjs",
+    "dev": "node scripts/render-cv.mjs && parcel serve ./src/index.html --dist-dir .dev",
+    "build": "node scripts/render-cv.mjs --check && parcel build ./src/index.html --dist-dir ../public --public-url ."
   },
   "author": "JonoAugustine",
   "license": "GPL-3.0",

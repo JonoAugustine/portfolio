@@ -62,6 +62,12 @@ div.card {
 
   img.thumbnail {
     max-width: 150px !important;
+    // Reserve the box before the lazy image loads, so anchor jumps land
+    // where they aimed instead of shifting as thumbnails arrive.
+    width: 150px;
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: contain;
     border-radius: $radius;
 
     @include tablet() {
