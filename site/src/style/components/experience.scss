@@ -9,6 +9,7 @@ $muted: rgba(167, 173, 166, 1);
 $surface: color.adjust(color(base), $lightness: 5%);
 
 section.cv-section {
+  box-sizing: border-box;
   width: 95%;
   max-width: 820px;
   margin: $margin * 4 auto 0;
@@ -244,5 +245,37 @@ p.education {
   ol.timeline summary .company,
   ol.timeline > li > details::before {
     transition: none;
+  }
+}
+
+// Footer: contact details as plain links, visible without JavaScript
+footer.site-footer {
+  box-sizing: border-box;
+  width: 95%;
+  max-width: 820px;
+  margin: $margin * 5 auto 0;
+  padding: $padding * 2 $padding;
+  border-top: 1px solid rgba(color(text-), 0.15);
+  text-align: center;
+
+  p.footer-contact {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px $margin * 2.4;
+    font-size: 0.95rem;
+  }
+
+  a {
+    display: inline-block;
+    padding: 10px 0;
+    color: $muted;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: color(text-);
+    }
   }
 }

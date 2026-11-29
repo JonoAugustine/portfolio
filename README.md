@@ -27,9 +27,10 @@ pnpm build
 
 ## CV content
 
-The Experience and Skills sections and the header's phone and email are
-generated, not hand-written. `scripts/render-cv.mjs` fills the HTML between
-the `<!-- cv:* -->` markers in `src/index.html` from two files:
+The Experience and Skills sections, the contact panel in the section nav and
+the footer's email and phone are generated, not hand-written.
+`scripts/render-cv.mjs` fills the HTML between the `<!-- cv:* -->` markers in
+`src/index.html` from two files:
 
 - `src/data/cv.json`: exported from `cv.md` in the private career-ops-data
   repo by `node scripts/cv-export.mjs --portfolio ../portfolio`. Do not edit

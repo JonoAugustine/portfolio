@@ -106,15 +106,33 @@ function skills() {
   return out.join("\n");
 }
 
+// Contact panel in the section nav: a link and a labeled copy button per row
 function contact() {
   const { phone, email } = cv.contact;
+  const row = (href, text, what) => [
+    `<li>`,
+    `  <a href="${esc(href)}">${esc(text)}</a>`,
+    `  <button type="button" class="sn-copy" data-copy="${esc(text)}" data-what="${what}" aria-label="Copy ${what.toLowerCase()}">Copy</button>`,
+    `</li>`,
+  ];
   return [
-    `<a href="tel:${esc(phone.replace(/[^+\d]/g, ""))}">${esc(phone)}</a>`,
-    `<a href="mailto:${esc(email)}">${esc(email)}</a>`,
+    ...row(`mailto:${email}`, email, "Email"),
+    ...row(`tel:${telHref(phone)}`, phone, "Phone"),
   ].join("\n");
 }
 
-const renderers = { contact, experience, skills };
+// Footer: the same details as plain links, visible without JavaScript
+function footer() {
+  const { phone, email } = cv.contact;
+  return [
+    `<a href="mailto:${esc(email)}">${esc(email)}</a>`,
+    `<a href="tel:${esc(telHref(phone))}">${esc(phone)}</a>`,
+  ].join("\n");
+}
+
+const telHref = (phone) => phone.replace(/[^+\d]/g, "");
+
+const renderers = { contact, footer, experience, skills };
 
 let html = readFileSync(htmlPath, "utf8");
 const before = html;

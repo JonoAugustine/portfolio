@@ -39,20 +39,55 @@
           <span class="konami">(try konami)</span>
         </div>
       </header>
-      <nav class="navbar" aria-label="Site">
-        <div class="nav-inner">
-          <a class="nav-name" href="#root">Jono Augustine</a>
-          <ul class="nav-links">
-            <li><a href="#page_content">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#skills">Skills</a></li>
-          </ul>
-          <p class="nav-contact">
+      <nav class="section-nav" id="section-nav" aria-label="Sections">
+        <a class="sn-name" href="#root">Jono Augustine</a>
+        <span class="sn-peek" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></span>
+        <ul class="sn-tabs">
+          <li>
+            <a class="sn-tab" href="#page_content" data-section="page_content">
+              <span class="sn-label">Projects</span>
+              <span class="sn-track" aria-hidden="true"><i></i></span>
+            </a>
+          </li>
+          <li>
+            <a class="sn-tab" href="#experience" data-section="experience">
+              <span class="sn-label">Experience</span>
+              <span class="sn-track" aria-hidden="true"><i></i></span>
+            </a>
+          </li>
+          <li>
+            <a class="sn-tab" href="#skills" data-section="skills">
+              <span class="sn-label">Skills</span>
+              <span class="sn-track" aria-hidden="true"><i></i></span>
+            </a>
+          </li>
+        </ul>
+        <button
+          class="sn-contact"
+          type="button"
+          aria-expanded="false"
+          aria-controls="contact-panel"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7l9 6 9-6" />
+          </svg>
+          <span class="sn-contact-label">Contact</span>
+        </button>
+        <span class="sn-status" role="status" aria-live="polite"></span>
+        <div class="sn-panel" id="contact-panel" role="region" aria-label="Contact" hidden>
+          <ul class="sn-contact-list">
             <!-- cv:contact -->
-            <a href="tel:+12404236950">+1-240-423-6950</a>
-            <a href="mailto:me@JonoAugustine.com">me@JonoAugustine.com</a>
+            <li>
+              <a href="mailto:me@JonoAugustine.com">me@JonoAugustine.com</a>
+              <button type="button" class="sn-copy" data-copy="me@JonoAugustine.com" data-what="Email" aria-label="Copy email">Copy</button>
+            </li>
+            <li>
+              <a href="tel:+12404236950">+1-240-423-6950</a>
+              <button type="button" class="sn-copy" data-copy="+1-240-423-6950" data-what="Phone" aria-label="Copy phone">Copy</button>
+            </li>
             <!-- /cv:contact -->
-          </p>
+          </ul>
         </div>
       </nav>
 
@@ -299,6 +334,15 @@
         <p class="education"><strong>Education</strong> Johns Hopkins University, Computer Science and Cognitive Science coursework (2017 – 2019) · JHU Engineering Full Stack Development Bootcamp (Oct 2019 – Apr 2020)</p>
         <!-- /cv:skills -->
       </section>
+
+      <footer class="site-footer">
+        <p class="footer-contact">
+          <!-- cv:footer -->
+          <a href="mailto:me@JonoAugustine.com">me@JonoAugustine.com</a>
+          <a href="tel:+12404236950">+1-240-423-6950</a>
+          <!-- /cv:footer -->
+        </p>
+      </footer>
     </div>
 
     <script
