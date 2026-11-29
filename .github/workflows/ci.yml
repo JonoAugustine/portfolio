@@ -1,0 +1,42 @@
+name: CI
+
+# Proves a PR builds before it reaches master, where deploy.yml builds and publishes the
+# same site. `pnpm build` also runs `render-cv.mjs --check`, so a PR whose CV sections
+# are stale against src/data/cv.json fails here instead of on deploy.
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - "site/**"
+      - ".github/workflows/ci.yml"
+
+concurrency:
+  group: ci-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build

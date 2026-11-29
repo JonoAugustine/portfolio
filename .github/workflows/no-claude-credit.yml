@@ -1,0 +1,36 @@
+name: No Claude Credit
+
+# Backstop for `.hooks/commit-msg`, which only protects clones that installed the hooks and
+# cannot see the PR description. Rule and patterns: scripts/check-no-claude-credit.sh.
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, edited, synchronize, reopened]
+
+concurrency:
+  group: no-claude-credit-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check PR text
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # Full history so the base..HEAD range below resolves.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The body is untrusted input: it goes through `env:` and never into the script text.
+      - name: Check PR body
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n' "$PR_BODY" | scripts/check-no-claude-credit.sh
+
+      - name: Check commit messages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git log --format=%B "$BASE_SHA..$HEAD_SHA" | scripts/check-no-claude-credit.sh

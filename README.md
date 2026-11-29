@@ -19,6 +19,12 @@ pnpm install
 pnpm dev
 ```
 
+Install the commit hook once per clone (it blocks AI attribution in commit messages; see `CLAUDE.md`):
+
+```sh
+.hooks/setup
+```
+
 ## Build
 
 ```sh
