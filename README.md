@@ -50,6 +50,39 @@ the footer's email and phone are generated, not hand-written.
 `pnpm build` runs the render with `--check` and fails if `index.html` is out
 of date with those files, so stale CV content cannot deploy.
 
+## Blackwater talk media kit
+
+`/talks/blackwater/` is an unlisted page where hosts add a date, time, venue and
+host club to the talk's promo graphics, pick a background photo, and download
+them (one PNG per format, or all of them as a zip). It is not linked from the
+homepage and is marked `noindex`.
+
+Each graphic is drawn in the browser from three parts:
+
+- **Background photo**: every image in `src/talks/blackwater/backgrounds/`
+  (`.jpg`, `.png`, `.webp`) is offered as a choice, in file name order; the first
+  is the default. Add or delete files to change them. `backgrounds.json` in the
+  same folder can give a photo a label, a `focus` point to keep in frame, a `zoom`
+  to crop in around that point, or exact `crops` per format, as fractions of the
+  photo. The page applies the talk's warm grade to every photo. Keep them around
+  2400px on the long side.
+- **Type layer**: a transparent PNG per format in `src/talks/blackwater/layers/`
+  (`square.png`, `portrait.png`, `4x3.png`, `16x9.png`) with the talk's title,
+  wash and leaves, and a see-through window where the photo shows. Extra PNGs
+  named after a format, like `square-leaves.png`, become alternate styles for that
+  size, with a style picker on its card; their labels are under `styles` in
+  `layout.json`.
+- **Event details**: the text the host types, placed per `layout.json`.
+
+Everything in both folders is public on GitHub and on the site.
+`scripts/gen-kit.mjs` runs before every dev and build and wires the backgrounds
+and layers into the page; the build fails if a format's layer is missing. If
+Parcel errors after you remove a style, delete `site/.parcel-cache` and build
+again.
+
+Overlay positions, type sizes and each format's photo window are in
+`src/talks/blackwater/layout.json`.
+
 ## License
 
 Licensed under the

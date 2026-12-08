@@ -1,0 +1,61 @@
+{
+  "$comment": "Optional. Every .jpg, .jpeg, .png or .webp in this folder becomes a background choice on /talks/blackwater, ordered by file name; the first one is the default. Use this file to give one a label, pick the point to keep in frame (focus, 0 to 1 from the top left), zoom in around that point (zoom, 1 or more), or set an exact crop per format (x0, y0, x1, y1 as fractions of the photo).",
+  "01-swap-table.jpg": {
+    "label": "At the swap",
+    "focus": [
+      0.5,
+      0.12
+    ],
+    "zoom": 1.35,
+    "crops": {
+      "square": [
+        0.3883,
+        0.07,
+        0.6617,
+        0.715
+      ],
+      "portrait": [
+        0.3417,
+        0.0375,
+        0.7167,
+        0.7175
+      ],
+      "4x3": [
+        0.4083,
+        0.05,
+        0.7133,
+        0.72
+      ],
+      "16x9": [
+        0.3967,
+        0,
+        0.7133,
+        0.675
+      ]
+    }
+  },
+  "02-presenting.jpg": {
+    "label": "Presenting",
+    "focus": [
+      0.71,
+      0.42
+    ],
+    "zoom": 1.35
+  },
+  "03-full-room.jpg": {
+    "label": "Full room",
+    "focus": [
+      0.81,
+      0.3
+    ],
+    "zoom": 1.6
+  },
+  "04-swap-booth.jpg": {
+    "label": "At the booth",
+    "focus": [
+      0.51,
+      0.2
+    ],
+    "zoom": 1.5
+  }
+}

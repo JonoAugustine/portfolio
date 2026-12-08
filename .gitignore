@@ -10,3 +10,4 @@ index.css.map
 /public/
 .idea
 /*/.parcel-cache
+/site/src/talks/blackwater/generated.ts

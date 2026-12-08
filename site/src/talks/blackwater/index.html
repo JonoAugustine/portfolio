@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Blackwater talk media kit</title>
+    <link rel="icon" href="../../images/favicon-32x32.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./kit.scss" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="kit">
+      <header class="kit-head">
+        <p class="eyebrow">Media kit</p>
+        <h1>Blackwater <em>The Third Domain</em></h1>
+        <p class="lede">
+          Promo graphics for hosting Jonathan Augustine's blackwater talk. Add your date and venue,
+          then download the sizes you need.
+        </p>
+      </header>
+
+      <p id="load-msg" class="msg" role="status" aria-live="polite">Loading the graphics…</p>
+
+      <section id="kit" class="kit-body" hidden>
+        <form id="details" class="details" autocomplete="off">
+          <label>Date <input name="date" type="date" /></label>
+          <label>Time <input name="time" type="time" /></label>
+          <label class="wide">Venue or address
+            <textarea name="venue" rows="2" maxlength="140" placeholder="Library, street, city"></textarea>
+          </label>
+          <label class="wide">Host club or association
+            <input name="host" type="text" maxlength="80" placeholder="Your club's name" />
+          </label>
+        </form>
+
+        <fieldset id="bg-picker" class="bg-picker" hidden>
+          <legend>Background photo</legend>
+          <div id="bg-options" class="bg-options"></div>
+        </fieldset>
+
+        <div class="all">
+          <button id="download-all" type="button">Download all (.zip)</button>
+          <span id="all-msg" class="msg" role="status" aria-live="polite"></span>
+        </div>
+
+        <div id="previews" class="previews"></div>
+      </section>
+    </main>
+    <script type="module" src="./kit.ts"></script>
+  </body>
+</html>
