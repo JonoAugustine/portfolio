@@ -5,8 +5,8 @@
   "scripts": {
     "start": "pnpm run dev",
     "render-cv": "node scripts/render-cv.mjs",
-    "dev": "node scripts/render-cv.mjs && parcel serve ./src/index.html --dist-dir .dev",
-    "build": "node scripts/render-cv.mjs --check && parcel build ./src/index.html --dist-dir ../public --public-url ."
+    "dev": "node scripts/render-cv.mjs && node scripts/gen-kit.mjs && parcel serve ./src/index.html ./src/talks/blackwater/index.html --dist-dir .dev",
+    "build": "node scripts/render-cv.mjs --check && node scripts/gen-kit.mjs && parcel build ./src/index.html ./src/talks/blackwater/index.html --dist-dir ../public --public-url /"
   },
   "author": "JonoAugustine",
   "license": "GPL-3.0",
