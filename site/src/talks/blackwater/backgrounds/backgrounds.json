@@ -41,21 +41,5 @@
       0.42
     ],
     "zoom": 1.35
-  },
-  "02-king-tiger.jpg": {
-    "label": "Full room",
-    "focus": [
-      0.81,
-      0.3
-    ],
-    "zoom": 1.6
-  },
-  "04-swap-booth.jpg": {
-    "label": "At the booth",
-    "focus": [
-      0.51,
-      0.2
-    ],
-    "zoom": 1.5
   }
 }
