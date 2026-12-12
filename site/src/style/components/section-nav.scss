@@ -214,6 +214,41 @@ a.sn-tab {
   }
 }
 
+// Desktop only: CV download beside the Contact button. Phones reach the PDF
+// from the contact panel, the Experience heading and the footer.
+a.sn-cv {
+  display: none;
+
+  @include desktop() {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid rgba(color(text-), 0.15);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    color: $muted;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:hover {
+      color: color(text-);
+      border-color: rgba(color(text-), 0.3);
+    }
+  }
+}
+
 button.sn-contact {
   flex: none;
   width: $contact-w;
@@ -335,6 +370,11 @@ button.sn-contact {
     color: color(text-);
   }
 
+  // The CV download row has no copy button; its link reads as an action.
+  li.sn-contact-cv a {
+    color: color.adjust(color(primary), $lightness: 12%);
+  }
+
   button.sn-copy {
     flex: none;
     margin: 0;
@@ -387,6 +427,10 @@ section.cv-section {
   html,
   body {
     scroll-behavior: auto;
+  }
+
+  a.sn-cv {
+    transition: none;
   }
 
   nav.section-nav,
