@@ -46,9 +46,18 @@ the footer's email and phone are generated, not hand-written.
   first), `open` (roles expanded on load), `visibleRoles` (shown before
   "Show earlier roles") and `links` (text auto-linked in bullets).
 
+The downloadable CV, `src/images/JonoAugustineResume.pdf` (served at
+`/images/JonoAugustineResume.pdf`), is the curated two-page CV that career-ops
+renders in the jono design, not an export of `cv.json`. It is linked from the
+contact panel, the desktop nav, the Experience heading and the footer.
+`src/data/cv-pdf.json` records the `cv.json` and PDF it was made from; copy a
+new PDF in with `node scripts/cv-export.mjs --portfolio ../portfolio --pdf
+<file>` from career-ops-data, which rewrites that record.
+
 `pnpm dev` re-renders on start; `pnpm render-cv` re-renders on demand.
 `pnpm build` runs the render with `--check` and fails if `index.html` is out
-of date with those files, so stale CV content cannot deploy.
+of date with those files, or if `cv.json` or the PDF changed since
+`cv-pdf.json` was written, so stale CV content cannot deploy.
 
 ## Blackwater talk media kit
 
