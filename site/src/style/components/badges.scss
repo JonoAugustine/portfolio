@@ -1,18 +1,114 @@
+@use "sass:color";
 @use "../variables/color" as *;
 @use "../variables/basic" as *;
 
-#badges {
-  padding: $padding 0;
+// Profile buttons under the hero: Download CV plus GitHub, GitLab and
+// LinkedIn. Built from the JonoAugustine design system's Button component:
+// secondary buttons (surface-3 fill, border-strong border that turns green
+// on hover) and one primary (green fill, on-green text, lifts on hover).
+// Values are the system's tokens; the site has no CSS variables for them yet.
 
-  .badge {
-    cursor: pointer;
-    margin: $margin;
+$surface-3: #383838;
+$border-strong: #898989;
+$ink-muted: #a7ada6;
+$on-green: #0b0f0b;
+$blue: #008dd5;
+$control-height: 44px;
+$radius-control: 8px;
+$space-2: 8px;
+$space-4: 16px;
+$shadow-lift: 1.6px 4.8px 4.8px rgba(0, 0, 0, 0.5);
 
-    border: 1px solid transparent;
-    transition: border-color 1s;
+nav.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-2;
+  width: 95%;
+  margin: 0 auto;
+  padding: $padding * 2 0;
+}
+
+a.profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: $control-height;
+  padding: 0 $space-4;
+  border: 1px solid $border-strong;
+  border-radius: $radius-control;
+  background-color: $surface-3;
+  color: color(text-);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.15s ease,
+    transform 0.15s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: $ink-muted;
+    transition: fill 0.3s ease;
+
+    &.is-stroke {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &:hover {
+    border-color: color(primary);
+    color: color(text-);
+
+    svg {
+      fill: color(text-);
+    }
+
+    svg.is-stroke {
+      fill: none;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 2px;
+  }
+
+  // The one main action in the row
+  &.is-primary {
+    background-color: color(primary);
+    border-color: color(primary);
+    color: $on-green;
 
     &:hover {
-      border-color: color(accent);
+      color: $on-green;
+      transform: translateY(-5%);
+      box-shadow: $shadow-lift;
     }
+
+    &:active {
+      transform: translateY(1%);
+      box-shadow: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.profile-btn,
+  a.profile-btn svg {
+    transition: none;
+  }
+
+  a.profile-btn.is-primary:hover,
+  a.profile-btn.is-primary:active {
+    transform: none;
   }
 }
