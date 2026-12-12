@@ -402,7 +402,7 @@ button.sn-contact {
 // Keep the hero's "My Projects" button clear of the bottom bar
 header.banner {
   @media (max-width: #{$desktop - 1}) {
-    height: calc(100% - #{$float-room});
+    min-height: calc(100% - #{$float-room});
   }
 }
 
