@@ -3,9 +3,8 @@
 # Fails when text on stdin credits Claude or another AI tool.
 #
 # The repo rule (CLAUDE.md): no `Co-Authored-By` trailers and no references to
-# Claude or Claude Code in commits or PRs. Used by `.hooks/commit-msg` (commit
-# message) and `.github/workflows/no-claude-credit.yaml` (PR body and every
-# commit in the PR range).
+# Claude or Claude Code in commits or PRs. Used by `.hooks/commit-msg` on each
+# commit message.
 #
 # Usage: some-text | scripts/check-no-claude-credit.sh
 # Exit:  1 and each offending line on stderr, 0 when clean.
