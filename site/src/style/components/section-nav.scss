@@ -399,10 +399,16 @@ button.sn-contact {
   }
 }
 
-// Keep the hero's "My Projects" button clear of the bottom bar
-header.banner {
-  @media (max-width: #{$desktop - 1}) {
-    min-height: calc(100% - #{$float-room});
+// The hero stays one full screen tall; below 1024px it keeps the floating
+// toolbar's footprint free at its bottom, so the photo runs behind the
+// toolbar while "My Projects" and the konami hint sit above it.
+@media (max-width: #{$desktop - 1}) {
+  header.banner .head {
+    padding-bottom: $float-room;
+  }
+
+  header.banner .head span.konami {
+    bottom: calc(#{$float-room} + 0.25rem);
   }
 }
 
