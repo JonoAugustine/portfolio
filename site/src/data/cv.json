@@ -174,32 +174,12 @@
       ]
     },
     {
-      "name": "What's NXT",
-      "description": "Goal and milestone planning app.",
-      "stack": [
-        "TypeScript",
-        "Express",
-        "MongoDB",
-        "React Native (Expo)",
-        "Firebase"
-      ]
-    },
-    {
       "name": "PayPal Invoice API",
       "description": "JS wrapper for PayPal v2 invoices, missing from the official SDKs (published on npm).",
       "stack": [
         "Node.js",
         "Rollup",
         "Semantic Release"
-      ]
-    },
-    {
-      "name": "Firebase Rules Generator",
-      "description": "CLI that converts readable database schemas into Firestore security rules.",
-      "stack": [
-        "TypeScript",
-        "Mocha/Chai",
-        "GitLab CI/CD"
       ]
     },
     {
